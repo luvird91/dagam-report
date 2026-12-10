@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#F8FAFC">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F4F7FB">
 <title>청소 리포트</title>
 <meta name="description" content="구역별 청소 전·후 사진과 관리 안내 · 7일 무상 A/S 보증">
 <meta name="robots" content="noindex, nofollow">
@@ -25,9 +26,14 @@
 <meta name="twitter:description" content="구역별 청소 전·후 사진 15장 · 7일 무상 A/S 보증">
 <meta name="twitter:image" content="https://luvird91.github.io/dagam-report/r/c8k3m9/photos/og-thumb.jpg">
 <style>
+  /* 라이트 모드 강제 고정 — 안드로이드 WebView·카카오톡 인앱·삼성 인터넷 Auto Dark 차단 */
+  :root, html, body {
+    color-scheme: only light !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+  }
   :root {
-    color-scheme: only light;
-    --bg: #F8FAFC;
+    --bg: #F4F7FB;
     --surface: #FFFFFF;
     --surface-soft: #EEF3FA;
     --text: #111827;
@@ -45,10 +51,18 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    color-scheme: only light;
+    color: var(--text);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.5;
+  }
+  html {
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+  }
+  body {
+    min-height: 100vh;
+    background-color: #F4F7FB !important;
+    background-image: linear-gradient(180deg, #F4F7FB 0%, #F4F7FB 100%) !important;
   }
   .wrap {
     max-width: 920px;
@@ -59,7 +73,8 @@
     gap: 16px;
   }
   .hero {
-    background: var(--surface);
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
     border: 1px solid var(--brand-line);
     border-radius: 20px;
     overflow: hidden;
@@ -69,7 +84,8 @@
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
-    background: var(--surface-soft);
+    background-color: #EEF3FA !important;
+    background-image: linear-gradient(180deg, #EEF3FA 0%, #EEF3FA 100%) !important;
     overflow: hidden;
   }
   .hero-img-wrap img {
@@ -77,22 +93,19 @@
   }
   .hero-body {
     padding: 18px 18px 20px;
-    background: linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 62%);
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 62%) !important;
   }
   .badge-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
     margin-bottom: 10px;
-  }
-  .brand-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 700; color: var(--brand-deep);
-    background: var(--brand-soft); border: 1px solid var(--brand-line);
-    padding: 3px 10px; border-radius: 999px;
   }
   .status-tag {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 12px; font-weight: 700; color: var(--ok);
-    background: var(--ok-soft); padding: 4px 10px; border-radius: 999px;
+    background-color: #ECFDF5 !important;
+    background-image: linear-gradient(180deg, #ECFDF5 0%, #ECFDF5 100%) !important;
+    padding: 4px 10px; border-radius: 999px;
   }
   .status-dot {
     width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
@@ -110,7 +123,9 @@
     padding-top: 14px; border-top: 1px solid var(--brand-line);
   }
   .step {
-    background: #F3F8FE; border: 1px solid var(--brand-line);
+    background-color: #F3F8FE !important;
+    background-image: linear-gradient(180deg, #F3F8FE 0%, #F3F8FE 100%) !important;
+    border: 1px solid var(--brand-line);
     border-radius: 12px; padding: 10px 8px;
     text-align: center;
   }
@@ -119,7 +134,8 @@
   .step.done .step-val { color: var(--brand-deep); }
 
   .card {
-    background: var(--surface);
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 18px;
@@ -148,14 +164,16 @@
   .tab {
     flex: 0 0 auto;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
     color: var(--text-sub);
     font-size: 13px; font-weight: 600;
     padding: 7px 13px; border-radius: 999px;
     cursor: pointer; transition: all 0.15s ease;
   }
   .tab.active {
-    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    background-color: #1D6FE8 !important;
+    background-image: linear-gradient(135deg, #1D6FE8 0%, #0B57D0 100%) !important;
     border-color: var(--brand-deep); color: #FFFFFF;
     box-shadow: 0 4px 10px rgba(29, 111, 232, 0.22);
   }
@@ -172,19 +190,27 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
-    background: var(--bg);
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
     cursor: pointer;
     transition: transform 0.15s ease;
   }
   .photo-card:active { transform: scale(0.99); }
   .photo-thumb {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
-    background: var(--surface-soft);
+    background-color: #EEF3FA !important;
+    background-image: linear-gradient(180deg, #EEF3FA 0%, #EEF3FA 100%) !important;
   }
-  .photo-info { padding: 10px 12px 12px; display: flex; align-items: center; gap: 8px; }
+  .photo-info {
+    padding: 10px 12px 12px; display: flex; align-items: center; gap: 8px;
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+  }
   .photo-zone {
     display: inline-block; font-size: 11px; font-weight: 700;
-    color: var(--brand-deep); background: var(--brand-soft);
+    color: var(--brand-deep);
+    background-color: #EBF3FE !important;
+    background-image: linear-gradient(180deg, #EBF3FE 0%, #EBF3FE 100%) !important;
     border: 1px solid var(--brand-line);
     padding: 1px 8px; border-radius: 6px; white-space: nowrap;
   }
@@ -195,7 +221,9 @@
   }
   .tip-item {
     display: flex; gap: 10px; align-items: flex-start;
-    background: #F5F9FF; border: 1px solid var(--brand-line);
+    background-color: #F5F9FF !important;
+    background-image: linear-gradient(180deg, #F5F9FF 0%, #F5F9FF 100%) !important;
+    border: 1px solid var(--brand-line);
     padding: 12px 14px; border-radius: 12px;
   }
   .tip-num {
@@ -209,7 +237,8 @@
 
   .warranty {
     border: 1px dashed var(--brand);
-    background: linear-gradient(180deg, #F3F8FF 0%, #EAF2FE 100%);
+    background-color: #F3F8FF !important;
+    background-image: linear-gradient(180deg, #F3F8FF 0%, #EAF2FE 100%) !important;
     border-radius: 16px;
     padding: 16px;
     display: flex; flex-direction: column; gap: 8px;
@@ -260,7 +289,6 @@
     </div>
     <div class="hero-body">
       <div class="badge-row">
-        <span class="brand-tag">대표 직접 시공</span>
         <span class="status-tag"><span class="status-dot"></span>최종 검수 완료</span>
       </div>
       <h1>청소 리포트</h1>
