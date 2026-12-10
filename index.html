@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8FAFC">
 <title>청소다감 완료 리포트</title>
 <meta name="description" content="청소다감 입주청소 완료 리포트 안내">
 <meta property="og:type" content="website">
@@ -16,25 +18,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
-    --bg: #F6F8FB;
+    color-scheme: light;
+    --bg: #F8FAFC;
     --surface: #FFFFFF;
     --text: #111827;
     --text-sub: #4B5563;
     --text-muted: #6B7280;
-    --border: #E5E7EB;
+    --border: #E2E8F0;
     --brand: #1D6FE8;
+    --brand-deep: #0B57D0;
     --brand-soft: #EBF3FE;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0D1117; --surface: #161B22; --text: #F3F4F6; --text-sub: #D1D5DB;
-      --text-muted: #9CA3AF; --border: #30363D; --brand: #58A6FF;
-      --brand-soft: rgba(88,166,255,0.14);
-    }
+    --brand-line: #D8E6FB;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
+    color-scheme: light;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.6;
     display: flex; align-items: center; justify-content: center;
@@ -42,13 +41,14 @@
   }
   .card {
     width: 100%; max-width: 520px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 22px;
+    border: 1px solid var(--brand-line); border-radius: 22px;
     padding: 30px 22px 24px; text-align: center;
     box-shadow: 0 2px 14px rgba(17,24,39,0.06);
   }
   .tag {
-    display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand);
-    background: var(--brand-soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand-deep);
+    background: var(--brand-soft); border: 1px solid var(--brand-line);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
   }
   h1 { margin: 0 0 10px; font-size: 24px; letter-spacing: -0.02em; }
   p { margin: 0 0 8px; font-size: 14.5px; color: var(--text-sub); }
@@ -58,8 +58,11 @@
     text-decoration: none; font-size: 15px; font-weight: 700;
     padding: 14px 16px; border-radius: 14px; margin-top: 10px;
   }
-  .btn-primary { background: var(--brand); color: #FFFFFF; }
-  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    color: #FFFFFF; box-shadow: 0 6px 14px rgba(29, 111, 232, 0.22);
+  }
+  .btn-ghost { background: var(--surface); color: var(--brand-deep); border: 1px solid var(--brand-line); }
   .foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
 </style>
 </head>
