@@ -7,13 +7,13 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#F4F7FB">
 <title>청소 리포트</title>
-<meta name="description" content="구역별 청소 전·후 사진 15장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
+<meta name="description" content="구역별 청소 전·후 사진 32장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="청소 리포트">
 <meta property="og:url" content="https://luvird91.github.io/dagam-report/r/t4v9pk/">
 <meta property="og:title" content="청소 리포트">
-<meta property="og:description" content="구역별 청소 전·후 사진 15장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
+<meta property="og:description" content="구역별 청소 전·후 사진 32장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
 <meta property="og:image" content="https://luvird91.github.io/dagam-report/r/t4v9pk/photos/og-thumb.jpg">
 <meta property="og:image:secure_url" content="https://luvird91.github.io/dagam-report/r/t4v9pk/photos/og-thumb.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청소 리포트">
-<meta name="twitter:description" content="구역별 청소 전·후 사진 15장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
+<meta name="twitter:description" content="구역별 청소 전·후 사진 32장 · 13시간 작업 (2인 투입) · 7일 무상 A/S 보증">
 <meta name="twitter:image" content="https://luvird91.github.io/dagam-report/r/t4v9pk/photos/og-thumb.jpg">
 <style>
   /* 라이트 모드 강제 고정 — 안드로이드 WebView·카카오톡 인앱·삼성 인터넷 Auto Dark 차단 */
@@ -250,7 +250,7 @@
   /* Lightbox */
   .lightbox {
     position: fixed; inset: 0; z-index: 999;
-    background: rgba(0, 0, 0, 0.9);
+    background: rgba(0, 0, 0, 0.97);
     display: none; flex-direction: column; justify-content: space-between;
     padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
   }
@@ -279,6 +279,7 @@
     border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
     color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 13px; cursor: pointer;
   }
+  @media (max-width: 560px) { .tabs { display: grid; grid-template-columns: repeat(3, max-content); gap: 6px; overflow: visible; } .tab { padding: 6px 10px; font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -313,7 +314,7 @@
   <section class="card">
     <div class="section-head">
       <h2 class="section-title">구역별 현장 사진</h2>
-      <span class="section-sub" id="countLabel">총 15장</span>
+      <span class="section-sub" id="countLabel">총 32장</span>
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
@@ -349,7 +350,7 @@
 
 <div class="lightbox" id="lightbox">
   <div class="lb-top">
-    <span class="lb-count" id="lbCount">1 / 15</span>
+    <span class="lb-count" id="lbCount">1 / 32</span>
     <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
   </div>
   <div class="lb-img-box"><img id="lbImg" src="" alt=""></div>
@@ -364,21 +365,38 @@
 
 <script>
 const ITEMS = [
-  { zone: '방·거실', src: 'photos/01-거실-마감.jpg', title: '거실 마감' },
-  { zone: '방·거실', src: 'photos/02-붙박이장-내부.jpg', title: '붙박이장 내부' },
-  { zone: '방·거실', src: 'photos/03-다용도실-전경.jpg', title: '다용도실 전경' },
-  { zone: '방·거실', src: 'photos/전후-04-다용도실-바닥.jpg', title: '다용도실 바닥' },
-  { zone: '방·거실', src: 'photos/전후-05-창틀-레일.jpg', title: '창틀 레일' },
-  { zone: '방·거실', src: 'photos/전후-06-걸레받이-벽하단.jpg', title: '걸레받이·벽 하단' },
-  { zone: '주방', src: 'photos/07-주방-마감.jpg', title: '주방 마감' },
-  { zone: '화장실', src: 'photos/전후-08-세면대-수전.jpg', title: '세면대 수전 물때' },
-  { zone: '화장실', src: 'photos/09-샤워-코너선반.jpg', title: '샤워 코너 선반' },
-  { zone: '화장실', src: 'photos/10-샤워-바닥.jpg', title: '샤워 바닥' },
-  { zone: '화장실', src: 'photos/11-욕실-배수구.jpg', title: '욕실 배수구' },
-  { zone: '화장실', src: 'photos/12-화장실-마감.jpg', title: '화장실 마감' },
-  { zone: '가전', src: 'photos/전후-13-다용도실-배수구.jpg', title: '다용도실 배수구' },
-  { zone: '가전', src: 'photos/14-욕실-환풍기.jpg', title: '욕실 환풍기' },
-  { zone: '가전', src: 'photos/15-보일러-배관.jpg', title: '보일러·배관 공간' }
+  { zone: '주방', src: 'photos/주방-01-전경.jpg', title: '주방 전경' },
+  { zone: '주방', src: 'photos/주방-02-후드-필터.jpg', title: '후드 필터' },
+  { zone: '주방', src: 'photos/주방-03-후드-상부.jpg', title: '후드 상부·모터' },
+  { zone: '주방', src: 'photos/주방-04-인덕션.jpg', title: '인덕션 조리대' },
+  { zone: '주방', src: 'photos/주방-05-벽-타일.jpg', title: '주방 벽 타일' },
+  { zone: '주방', src: 'photos/주방-06-싱크대-하부장.jpg', title: '싱크대 하부장' },
+  { zone: '주방', src: 'photos/주방-07-하부장-서랍.jpg', title: '하부장 서랍' },
+  { zone: '주방', src: 'photos/주방-08-상부장-내부.jpg', title: '상부장 내부' },
+  { zone: '주방', src: 'photos/주방-09-수납장-내부.jpg', title: '수납장 내부 정리' },
+  { zone: '주방', src: 'photos/주방-10-수저-트레이.jpg', title: '수저·조리도구 트레이' },
+  { zone: '주방', src: 'photos/주방-11-서랍-내부2.jpg', title: '서랍 내부(2)' },
+  { zone: '주방', src: 'photos/주방-12-수납장-내부2.jpg', title: '수납장 내부(2)' },
+  { zone: '화장실', src: 'photos/화장실-01-샤워-선반.jpg', title: '샤워 코너 선반' },
+  { zone: '화장실', src: 'photos/화장실-02-샤워-바닥.jpg', title: '샤워 바닥' },
+  { zone: '화장실', src: 'photos/화장실-03-욕실-배수구.jpg', title: '욕실 바닥 배수구' },
+  { zone: '화장실', src: 'photos/화장실-04-세면대-수전.jpg', title: '세면대 수전' },
+  { zone: '화장실', src: 'photos/화장실-05-욕실-마감.jpg', title: '변기·욕실 마감' },
+  { zone: '방·거실', src: 'photos/거실-01-거실-마감.jpg', title: '거실 마감' },
+  { zone: '방·거실', src: 'photos/거실-02-벽-하단.jpg', title: '벽 하단·걸레받이' },
+  { zone: '방·거실', src: 'photos/거실-03-천장-몰딩.jpg', title: '천장 몰딩' },
+  { zone: '방·거실', src: 'photos/거실-04-창틀-레일.jpg', title: '베란다 창틀 레일' },
+  { zone: '방·거실', src: 'photos/거실-05-다용도실-코너.jpg', title: '다용도실 코너' },
+  { zone: '방·거실', src: 'photos/거실-06-다용도실-바닥.jpg', title: '다용도실 바닥' },
+  { zone: '방·거실', src: 'photos/거실-07-다용도실-배수구.jpg', title: '다용도실 배수구' },
+  { zone: '방·거실', src: 'photos/거실-08-창가-수납장.jpg', title: '창가 수납장' },
+  { zone: '방·거실', src: 'photos/거실-09-유리-선반.jpg', title: '창틀·유리선반' },
+  { zone: '방·거실', src: 'photos/거실-10-붙박이장.jpg', title: '붙박이장 내부' },
+  { zone: '방·거실', src: 'photos/거실-11-벽-들뜸.jpg', title: '벽 하단 들뜸 부위' },
+  { zone: '가전', src: 'photos/가전-01-환풍기.jpg', title: '욕실 환풍기' },
+  { zone: '가전', src: 'photos/가전-02-보일러-덕트.jpg', title: '보일러·배기 덕트' },
+  { zone: '가전', src: 'photos/가전-03-보일러-배관.jpg', title: '보일러·배관실' },
+  { zone: '가전', src: 'photos/가전-04-세탁기-수전.jpg', title: '세탁기 급수 수전' }
 ];
 
 const ZONES = ['전체', '방·거실', '주방', '화장실', '가전'];
